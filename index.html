@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Professor Moreira - Despesas e Receitas Antecipadas 11 a 20</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#eef3fb;color:#111;min-height:100vh;display:flex;justify-content:center;padding:12px}
+.app{width:100%;max-width:520px;background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden;min-height:92vh;display:flex;flex-direction:column}
+.header{background:#003b8f;color:#fff;text-align:center;padding:18px 12px}
+.header h1{font-size:22px;text-transform:uppercase;line-height:1.25}
+.header p{font-size:15px;margin-top:6px;font-weight:bold}
+.tela{display:none;padding:18px;flex:1;animation:fade .25s ease-in-out}.tela.ativa{display:flex;flex-direction:column}
+@keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#f8fbff;border:2px solid #d7e5ff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.badge{display:inline-block;background:#003b8f;color:#fff;padding:8px 12px;border-radius:999px;font-weight:bold;font-size:14px;margin-bottom:12px}
+h2{font-size:22px;margin-bottom:12px;color:#003b8f;line-height:1.25}.questao{font-size:20px;font-weight:bold;line-height:1.35;margin-bottom:15px}
+.opcao{width:100%;text-align:left;border:2px solid #d7e5ff;background:#fff;border-radius:16px;padding:14px;margin:8px 0;font-size:18px;font-weight:bold;color:#111;box-shadow:0 3px 9px rgba(0,0,0,.08)}
+.opcao.selecionada{border-color:#003b8f;background:#e7f0ff}.opcao.correta{border-color:#16803a;background:#dff6e8}.opcao.errada{border-color:#b00020;background:#ffe4e8}
+.btn{border:none;border-radius:16px;padding:15px;margin-top:10px;font-size:18px;font-weight:bold;color:#fff;background:#003b8f;box-shadow:0 4px 12px rgba(0,0,0,.18);cursor:pointer;width:100%}.btn:active{transform:scale(.98)}.btn.sec{background:#555}.btn.whats{background:#128c7e}
+.comentario{font-size:19px;line-height:1.45;background:#fff7d6;border-left:6px solid #f1c40f;padding:14px;border-radius:14px;margin-top:12px}.gabarito{font-size:22px;font-weight:900;color:#16803a;margin:10px 0}
+.progresso{font-size:15px;text-align:center;color:#003b8f;font-weight:bold;margin-top:auto;padding-top:8px}.resultado-num{font-size:42px;font-weight:900;text-align:center;color:#003b8f;margin:16px 0}.nivel{font-size:21px;text-align:center;font-weight:bold;line-height:1.4;margin-bottom:14px}
+.footer{padding:12px;text-align:center;font-size:13px;background:#f3f6fb;color:#334;font-weight:bold}
+@media(max-width:390px){.header h1{font-size:20px}.questao{font-size:19px}.opcao{font-size:17px;padding:13px}.tela{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="header"><h1>Curso de Contabilidade<br>Professor Moreira</h1><p>Quiz Mobile • Despesas e Receitas Antecipadas</p></div>
+
+ <section class="tela ativa" id="inicio">
+  <div class="card">
+   <span class="badge">QUESTÕES 11 A 20</span>
+   <h2>Quiz Comentado</h2>
+   <p class="questao">Responda às 10 questões. Após cada resposta, veja o gabarito comentado.</p>
+   <p style="font-size:18px;line-height:1.45">✅ Estilo CFC/FGV<br>✅ Comentário imediato<br>✅ Resultado final<br>✅ Envio do desempenho ao WhatsApp</p>
+  </div>
+  <button class="btn" onclick="iniciarQuiz()">INICIAR QUIZ</button>
+ </section>
+
+ <section class="tela" id="quiz">
+  <div class="card">
+   <span class="badge" id="numeroQuestao"></span>
+   <div class="questao" id="textoQuestao"></div>
+   <div id="opcoes"></div>
+  </div>
+  <button class="btn" id="btnResponder" onclick="responder()">RESPONDER</button>
+  <div class="progresso" id="progresso"></div>
+ </section>
+
+ <section class="tela" id="comentario">
+  <div class="card">
+   <span class="badge" id="numeroComentario"></span>
+   <div class="gabarito" id="gabaritoTexto"></div>
+   <div class="comentario" id="comentarioTexto"></div>
+  </div>
+  <button class="btn" onclick="proximaQuestao()" id="btnProxima">PRÓXIMA QUESTÃO</button>
+ </section>
+
+ <section class="tela" id="resultado">
+  <div class="card">
+   <span class="badge">RESULTADO FINAL</span>
+   <h2 style="text-align:center">Quiz Concluído</h2>
+   <div class="resultado-num" id="placar"></div>
+   <div class="nivel" id="nivel"></div>
+   <p style="font-size:18px;line-height:1.5;text-align:center" id="percentual"></p>
+  </div>
+  <button class="btn whats" onclick="enviarWhatsApp()">ENVIAR RESULTADO AO PROFESSOR</button>
+  <button class="btn sec" onclick="reiniciar()">REINICIAR QUIZ</button>
+ </section>
+
+ <div class="footer">Professor Moreira • Contabilidade na palma da mão</div>
+</div>
+
+<script>
+const questoes = [
+ {q:'Uma empresa pagou R$ 120.000 por um seguro com vigência de 24 meses. A despesa mensal será de:', a:['A) R$ 2.500','B) R$ 4.000','C) R$ 5.000','D) R$ 10.000'], c:2, g:'C', com:'A apropriação mensal é calculada dividindo o valor total pelo prazo de vigência: R$ 120.000 ÷ 24 = R$ 5.000 por mês.'},
+ {q:'No reconhecimento mensal de um seguro já pago, deve ocorrer:', a:['A) Débito em Caixa e Crédito em Receita','B) Débito em Despesa e Crédito em Seguros a Apropriar','C) Débito em Receita e Crédito em Caixa','D) Débito em Passivo e Crédito em Receita'], c:1, g:'B', com:'A cada mês, parte do ativo “Seguros a Apropriar” é consumida e reconhecida como despesa no resultado.'},
+ {q:'O adiantamento de clientes é considerado:', a:['A) Receita realizada','B) Ativo Circulante','C) Receita Diferida/Antecipada','D) Despesa Antecipada'], c:2, g:'C', com:'Quando a empresa recebe antes de entregar o bem ou prestar o serviço, surge uma obrigação. Por isso, é receita antecipada, classificada no passivo.'},
+ {q:'No momento do recebimento de uma receita antecipada, ocorre:', a:['A) Aumento do Ativo e aumento do Passivo','B) Aumento do Ativo e redução do Passivo','C) Redução do Ativo e aumento do Patrimônio Líquido','D) Aumento da Receita'], c:0, g:'A', com:'Entra dinheiro no caixa ou banco, aumentando o ativo, e surge uma obrigação perante o cliente, aumentando o passivo.'},
+ {q:'O aluguel pago antecipadamente deve ser classificado como:', a:['A) Receita Diferida','B) Passivo','C) Despesa Antecipada','D) Receita Operacional'], c:2, g:'C', com:'O pagamento antecipado gera um direito de uso futuro. Portanto, inicialmente é registrado no ativo como despesa antecipada.'},
+ {q:'O que ocorre com a conta de Despesas Antecipadas ao longo do tempo?', a:['A) Aumenta continuamente','B) É transferida para o Patrimônio Líquido','C) É reduzida contra contas de despesa','D) Torna-se receita'], c:2, g:'C', com:'Com o passar do tempo, o benefício é consumido. Assim, o ativo é reduzido e a despesa é reconhecida no resultado.'},
+ {q:'O reconhecimento da despesa pelo regime de competência independe do:', a:['A) Fato gerador','B) Tempo','C) Contrato','D) Pagamento'], c:3, g:'D', com:'No regime de competência, o que importa é o fato gerador. O pagamento pode ocorrer antes, durante ou depois.'},
+ {q:'Qual das contas abaixo é classificada como Ativo?', a:['A) Adiantamento de Clientes','B) Receita Antecipada','C) Adiantamento a Fornecedores','D) Impostos a Recolher'], c:2, g:'C', com:'Adiantamento a fornecedores representa um direito da empresa de receber bens ou serviços futuramente. Portanto, é ativo.'},
+ {q:'Receitas antecipadas são contas de:', a:['A) Resultado Credor','B) Patrimônio Líquido','C) Ativo','D) Passivo'], c:3, g:'D', com:'Enquanto o fato gerador da receita não ocorrer, a empresa possui obrigação de entregar bens ou prestar serviços. Logo, é passivo.'},
+ {q:'A principal diferença entre regime de competência e regime de caixa é que:', a:['A) Ambos reconhecem apenas pagamentos','B) A competência considera o fato gerador e o caixa considera pagamentos e recebimentos','C) O caixa utiliza apenas documentos fiscais','D) A competência é utilizada somente na DFC'], c:1, g:'B', com:'Na competência, receitas e despesas são reconhecidas pelo fato gerador. No caixa, o foco está na movimentação financeira: pagamento ou recebimento.'}
+];
+let atual=0, selecionada=null, acertos=0, respostas=[];
+function tela(id){document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));document.getElementById(id).classList.add('ativa');window.scrollTo(0,0)}
+function iniciarQuiz(){atual=0;acertos=0;respostas=[];carregarQuestao();tela('quiz')}
+function carregarQuestao(){selecionada=null;const item=questoes[atual];document.getElementById('numeroQuestao').textContent='QUESTÃO '+(atual+11);document.getElementById('textoQuestao').textContent=item.q;document.getElementById('progresso').textContent='Questão '+(atual+1)+' de '+questoes.length;document.getElementById('btnResponder').disabled=false;const op=document.getElementById('opcoes');op.innerHTML='';item.a.forEach((txt,i)=>{const b=document.createElement('button');b.className='opcao';b.textContent=txt;b.onclick=()=>selecionar(i);op.appendChild(b)});}
+function selecionar(i){selecionada=i;document.querySelectorAll('.opcao').forEach((b,idx)=>{b.classList.toggle('selecionada',idx===i)});}
+function responder(){if(selecionada===null){alert('Escolha uma alternativa para responder.');return}const item=questoes[atual];const acertou=selecionada===item.c;if(acertou)acertos++;respostas.push({n:atual+11, marcou:item.a[selecionada], gab:item.g, ok:acertou});document.getElementById('numeroComentario').textContent='QUESTÃO '+(atual+11);document.getElementById('gabaritoTexto').textContent=(acertou?'✅ Você acertou! ':'❌ Você errou. ')+'Gabarito: '+item.g;document.getElementById('comentarioTexto').textContent=item.com;document.getElementById('btnProxima').textContent=atual===questoes.length-1?'VER RESULTADO':'PRÓXIMA QUESTÃO';tela('comentario')}
+function proximaQuestao(){if(atual<questoes.length-1){atual++;carregarQuestao();tela('quiz')}else{mostrarResultado()}}
+function mostrarResultado(){const perc=Math.round((acertos/questoes.length)*100);document.getElementById('placar').textContent=acertos+' / '+questoes.length;document.getElementById('percentual').textContent='Percentual de acertos: '+perc+'%';let nivel='';if(acertos>=9)nivel='🏆 MESTRE DAS DESPESAS E RECEITAS ANTECIPADAS';else if(acertos>=7)nivel='✅ MUITO BOM';else if(acertos>=5)nivel='⚠️ PRECISA REVISAR';else nivel='🔁 REFAÇA O QUIZ';document.getElementById('nivel').textContent=nivel;tela('resultado')}
+function reiniciar(){iniciarQuiz()}
+function enviarWhatsApp(){const perc=Math.round((acertos/questoes.length)*100);let texto='Professor Moreira, concluí o Quiz Mobile - Despesas e Receitas Antecipadas (Questões 11 a 20).%0A%0AResultado: '+acertos+'/'+questoes.length+'%0APercentual: '+perc+'%25';window.open('https://wa.me/?text='+texto,'_blank')}
+</script>
+</body>
+</html>
